@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franco Garrido — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --surface: #171717;
+    --border: #2a2a2a;
+    --text: #f0ece4;
+    --muted: #8a8680;
+    --accent: #f3950b;
+    --accent2: #c8b89a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(14,14,14,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-contact {
+    background: var(--accent);
+    color: #000;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nav-contact:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(243,149,11,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  .hero-desc {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    padding: 0.9rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .btn-secondary {
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--text); border-color: var(--text); }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: 'IDENTIDAD VISUAL';
+    position: absolute;
+    top: -0.6rem;
+    left: 1.5rem;
+    background: var(--bg);
+    padding: 0 0.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+
+  .logo-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .logo-item {
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4/3;
+    transition: border-color 0.2s;
+  }
+
+  .logo-item:hover { border-color: var(--accent); }
+
+  .logo-text {
+    text-align: center;
+  }
+
+  .logo-text .brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--text);
+    display: block;
+  }
+
+  .logo-text .sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .logo-kuyen {
+    background: #0d1b2a;
+  }
+
+  .logo-kuyen .brand {
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+  }
+
+  .logo-kuyen .sub {
+    color: #5b8db8;
+  }
+
+  .logo-martinetti {
+    background: #1a1208;
+  }
+
+  .logo-martinetti-inner {
+    background: #111;
+    border: 2px solid #333;
+    padding: 0.6rem 1rem;
+    text-align: center;
+  }
+
+  .logo-martinetti-inner .brand {
+    font-size: 0.95rem;
+    color: #fff;
+  }
+
+  .logo-martinetti-inner .sub {
+    background: var(--accent);
+    color: #000;
+    padding: 1px 4px;
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    display: inline-block;
+    margin-top: 3px;
+  }
+
+  .logo-luna {
+    background: #fce8d3;
+  }
+
+  .logo-luna .brand {
+    color: #6352a0;
+    font-size: 0.9rem;
+  }
+
+  .logo-luna .sub {
+    color: #a278c8;
+  }
+
+  .logo-magna {
+    background: #0f0f0f;
+  }
+
+  .logo-magna .brand {
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, #66307a, #932780);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo-magna .sub {
+    color: #169689;
+    -webkit-text-fill-color: #169689;
+  }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat { flex: 1; }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--text);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SECTION */
+  section {
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section-num {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  /* PROJECTS GRID */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+  }
+
+  .project-thumb {
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card.featured .project-thumb {
+    aspect-ratio: 21/9;
+  }
+
+  .thumb-martinetti {
+    background: linear-gradient(135deg, #111 0%, #1a1208 100%);
+  }
+
+  .thumb-kuyen {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1a2f45 100%);
+  }
+
+  .thumb-luna {
+    background: linear-gradient(135deg, #fce8d3 0%, #e8d5c0 100%);
+  }
+
+  .thumb-magna {
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a0a1a 100%);
+  }
+
+  .thumb-recortador {
+    background: linear-gradient(135deg, #00897b 0%, #004d40 100%);
+  }
+
+  /* Martinetti logo in thumb */
+  .thumb-logo-martinetti {
+    background: #111;
+    border: 2px solid #333;
+    padding: 1rem 1.8rem;
+    text-align: center;
+  }
+
+  .thumb-logo-martinetti span:first-child {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: #fff;
+    display: block;
+    letter-spacing: 0.02em;
+  }
+
+  .thumb-logo-martinetti .orange-bar {
+    background: var(--accent);
+    color: #000;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    padding: 2px 8px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  /* Kuyen logo in thumb */
+  .thumb-logo-kuyen {
+    text-align: center;
+  }
+
+  .thumb-logo-kuyen span:first-child {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.15em;
+    color: #c8dff0;
+    display: block;
+  }
+
+  .thumb-logo-kuyen span:last-child {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: #5b8db8;
+    text-transform: uppercase;
+  }
+
+  /* Luna logo in thumb */
+  .thumb-logo-luna {
+    text-align: center;
+  }
+
+  .thumb-logo-luna span:first-child {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: #6352a0;
+    display: block;
+  }
+
+  .thumb-logo-luna span:last-child {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: #a278c8;
+    text-transform: uppercase;
+  }
+
+  /* Magna logo in thumb */
+  .thumb-logo-magna {
+    text-align: center;
+  }
+
+  .thumb-logo-magna span:first-child {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #66307a, #932780);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  .thumb-logo-magna span:last-child {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: #169689;
+    text-transform: uppercase;
+  }
+
+  /* Recortador logo */
+  .thumb-logo-recortador {
+    text-align: center;
+  }
+
+  .thumb-logo-recortador span:first-child {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: #f9c810;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .thumb-logo-recortador span:last-child {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+  }
+
+  .project-info {
+    padding: 1.2rem 1.5rem;
+  }
+
+  .project-category {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .skill-tag {
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.9rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .about-details {
+    padding-top: 1rem;
+  }
+
+  .detail-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .detail-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .detail-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 5rem 3rem;
+    text-align: center;
+  }
+
+  .contact-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1rem;
+  }
+
+  .contact-section p {
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  footer span {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-label { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.3s; }
+  .hero-cta { animation-delay: 0.4s; }
+
+  .hero-visual {
+    animation: fadeUp 0.9s 0.3s ease forwards;
+    opacity: 0;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Franco Garrido</span>
+  <ul class="nav-links">
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+  </ul>
+  <a href="mailto:garridofranco06@gmail.com" class="nav-contact">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <p class="hero-label">Diseñador Gráfico — Allen, Río Negro</p>
+      <h1>Identidad visual que <em>vende.</em></h1>
+      <p class="hero-desc">Creo marcas para emprendimientos y comercios. Sin título universitario, con resultados reales. Autodidacta, detallista, disponible.</p>
+      <div class="hero-cta">
+        <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+        <a href="mailto:garridofranco06@gmail.com" class="btn-secondary">Trabajemos juntos</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="logo-showcase">
+          <div class="logo-item logo-martinetti">
+            <div class="logo-martinetti-inner">
+              <div class="logo-text">
+                <span class="brand">Martinetti's</span>
+                <span class="sub">SMASH BURGERS</span>
+              </div>
+            </div>
+          </div>
+          <div class="logo-item logo-kuyen">
+            <div class="logo-text">
+              <span class="brand" style="letter-spacing:0.12em;">Küyen</span>
+              <span class="sub" style="color:#5b8db8;">HOTEL</span>
+            </div>
+          </div>
+          <div class="logo-item logo-luna">
+            <div class="logo-text">
+              <span class="brand" style="color:#6352a0;">Luna</span>
+              <span class="sub" style="color:#a278c8;">AMIGURUMIS</span>
+            </div>
+          </div>
+          <div class="logo-item logo-magna">
+            <div class="logo-text">
+              <span class="brand" style="background:linear-gradient(135deg,#66307a,#932780);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Magna</span>
+              <span class="sub" style="color:#169689;-webkit-text-fill-color:#169689;">SABORES SIN REGLAS</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-num">4+</span>
+            <span class="stat-label">Marcas creadas</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Autodidacta</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">2+</span>
+            <span class="stat-label">Años de práctica</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROYECTOS -->
+<section id="proyectos" style="max-width:1200px;margin:0 auto;">
+  <div class="section-header">
+    <h2 class="section-title">Proyectos</h2>
+    <span class="section-num">01 / TRABAJO SELECCIONADO</span>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card featured">
+      <div class="project-thumb thumb-martinetti">
+        <div class="thumb-logo-martinetti">
+          <span>Martinetti's</span>
+          <div class="orange-bar">SMASH BURGERS</div>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Identidad de marca completa</p>
+        <p class="project-name">Martinetti's Smash Burgers</p>
+        <p class="project-desc">15 variantes de logo, manual de uso de marca, paleta de colores y tipografías. Proceso completo desde concepto hasta entrega final.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-thumb thumb-kuyen">
+        <div class="thumb-logo-kuyen">
+          <span>Küyen</span>
+          <span>HOTEL · ALLEN</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Diseño editorial & branding</p>
+        <p class="project-name">Hotel Küyen</p>
+        <p class="project-desc">Guía turística de 23 páginas, banner publicitario e identidad visual para hotel en Allen, Río Negro.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-thumb thumb-luna">
+        <div class="thumb-logo-luna">
+          <span>Luna</span>
+          <span>AMIGURUMIS</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Logo & identidad visual</p>
+        <p class="project-name">Luna Amigurumis</p>
+        <p class="project-desc">Identidad para emprendimiento de tejido artesanal. Paleta pastel, tipografía amigable y concepto de ternura y creatividad.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-thumb thumb-magna">
+        <div class="thumb-logo-magna">
+          <span>Magna</span>
+          <span>SABORES SIN REGLAS</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Logo & concepto de marca</p>
+        <p class="project-name">Magna</p>
+        <p class="project-desc">Logo con las "A" invertidas para transmitir libertad y creatividad culinaria. Diseño simple pero con carácter.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-thumb thumb-recortador">
+        <div class="thumb-logo-recortador">
+          <span>El Recortador Semanal</span>
+          <span>CANAL DE STREAMING</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Logo & branding digital</p>
+        <p class="project-name">El Recortador Semanal</p>
+        <p class="project-desc">Identidad dinámica para canal de streaming. Tijeras como elemento central, colores vibrantes y estilo pop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi" style="max-width:1200px;margin:0 auto;">
+  <div class="section-header">
+    <h2 class="section-title">Sobre mí</h2>
+    <span class="section-num">02 / PERFIL</span>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Diseño que nació de la <em style="font-style:italic;color:var(--accent2);">curiosidad.</em></h2>
+      <p>Soy Franco, diseñador gráfico autodidacta de Allen, Río Negro. Nunca estudié diseño formalmente — aprendí mirando, experimentando y entregando trabajo real a clientes reales.</p>
+      <p>Me especializo en identidad visual para emprendimientos y comercios locales. Cada proyecto empieza con entender la esencia del negocio y termina con una marca que comunica exactamente lo que tiene que comunicar.</p>
+      <p>Actualmente también me estoy formando en Ciencia de Datos e Inteligencia Artificial a través del programa Oracle ONE.</p>
+      <div class="skills-list">
+        <span class="skill-tag">Adobe Photoshop</span>
+        <span class="skill-tag">Adobe Illustrator</span>
+        <span class="skill-tag">Identidad visual</span>
+        <span class="skill-tag">Branding</span>
+        <span class="skill-tag">Diseño editorial</span>
+        <span class="skill-tag">Redes sociales</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Manual de marca</span>
+      </div>
+    </div>
+    <div class="about-details">
+      <div class="detail-item">
+        <span class="detail-label">Ubicación</span>
+        <span class="detail-value">Allen, Río Negro</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Disponibilidad</span>
+        <span class="detail-value">Inmediata</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Modalidad</span>
+        <span class="detail-value">Remoto o local</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Especialidad</span>
+        <span class="detail-value">Identidad visual</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Formación</span>
+        <span class="detail-value">Autodidacta + Oracle ONE</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Contacto</span>
+        <span class="detail-value">garridofranco06@gmail.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section">
+  <h2>¿Tenés un proyecto?</h2>
+  <p>Hablemos. Sin vueltas, sin formularios largos.</p>
+  <div class="contact-links">
+    <a href="mailto:garridofranco06@gmail.com" class="btn-primary">garridofranco06@gmail.com</a>
+    <a href="https://www.linkedin.com/in/franco-ezequiel-garrido/" class="btn-secondary" target="_blank">LinkedIn</a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Franco Garrido</span>
+  <span>Diseño gráfico & identidad visual — Allen, Río Negro</span>
+</footer>
+
+</body>
+</html>
